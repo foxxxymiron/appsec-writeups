@@ -1,6 +1,6 @@
 # AppSec Writeups & Labs
 
-[English Version](README.md)
+[Русская версия](README.ru.md)
 
 Этот репозиторий содержит мои практические отчёты и решения лабораторных работ по веб-безопасности, в основном из **PortSwigger Web Security Academy** и **Root-Me**.
 
@@ -21,7 +21,7 @@
 - [x] **Этап 13:** Обход путей (Path Traversal) - *Завершено (см. папку `dt/`)*
 - [x] **Этап 14:** Локальное включение файлов (LFI) - *Завершено (см. папку `lfi/`)*
 - [x] **Этап 15:** Кликджекинг (UI Redressing) - *Завершено (см. папку `clickjacking/`)*
-- [ ] **Этап 16+:** RFI, XXE, Десериализация и др. - *В процессе*
+- [x] **Этап 16+:** RFI, XXE, Десериализация и др. - *Завершено*
 
 ## 🛠 Продемонстрированные навыки
 
@@ -33,8 +33,9 @@
 - **Уязвимости бизнес-логики:** Изменение цен, отрицательные количества, обход рабочих процессов, логические ошибки «бесконечных денег».
 - **Обход путей (Path Traversal):** Обход фильтров через абсолютные пути, нерекурсивную очистку, URL-кодирование, проверку префиксов и нулевые байты.
 - **Локальное включение файлов (LFI):** Обход ограничений `open_basedir`, двойное URL-кодирование для победы над фильтрами, PHP stream wrappers (`zip://`, `php://`, `data://`) для чтения произвольных файлов и выполнения кода через цепочки загрузки + включения.
+- **XML External Entity (XXE):** Эксплуатация разрешения внешних сущностей для чтения локальных файлов (`/etc/passwd`), выполнения SSRF против внутренних сервисов (например, метаданных облака `169.254.169.254`), проведения слепой OOB-эксфильтрации через вредоносные внешние DTD и обхода ограничений DTD с помощью `XInclude` в загрузках SVG. Меры противодействия через `defusedxml`, `lxml` (`resolve_entities=False`, `no_network=True`) и отключение `XInclude` в Apache Batik.
 - **Кликджекинг (UI Redressing):** Обход CSRF-токенов через iframe-наложения, манипуляция предзаполненными формами, обход frame-buster скриптов (`sandbox`), комбинирование кликджекинга с DOM-based XSS и многоэтапные атаки.
-- *Далее: Удалённое включение файлов (RFI), XXE, Десериализация и др.*
+- *Далее: Десериализация и др.*
 
 ## 📂 Структура репозитория
 
@@ -98,18 +99,25 @@ appsec-writeups/
 │   └── 03-lfi-wrappers.ru.md
 ├── clickjacking/             # Отчёты по кликджекингу (PortSwigger)
 │   ├── screenshots/
-│   ├── 01-basic-clickjacking-csrf.md
 │   ├── 01-basic-clickjacking-csrf.ru.md
-│   ├── 02-clickjacking-prefilled.md
 │   ├── 02-clickjacking-prefilled.ru.md
-│   ├── 03-clickjacking-frame-buster.md
 │   ├── 03-clickjacking-frame-buster.ru.md
-│   ├── 04-clickjacking-dom-xss.md
 │   ├── 04-clickjacking-dom-xss.ru.md
-│   ├── 05-multistep-clickjacking.md
-│   └── 05-multistep-clickjacking.ru.md
+│   ├── 05-multistep-clickjacking.ru.md
+│   ├── 01-basic-clickjacking-csrf.md
+│   ├── 02-clickjacking-prefilled.md
+│   ├── 03-clickjacking-frame-buster.md
+│   ├── 04-clickjacking-dom-xss.md
+│   └── 05-multistep-clickjacking.md
+├── xxe/                      # Отчёты по XML External Entity (XXE) (PortSwigger)
+│   ├── screenshots/
+│   ├── 01-xxe-external-entity.md
+│   ├── 02-xxe-ssrf.md
+│   ├── 03-xxe-blind-oob-dtd.md
+│   └── 04-xxe-svg-xinclude.md
 └── README.md
-```
+markdown
+Копировать
 ## 📝 Методология
 
 Для каждой лабы отчёт следует стандартной структуре:
@@ -122,7 +130,7 @@ appsec-writeups/
 
 ### SQL-инъекции (In-band)
 | # | Название лабы | Сложность | Ссылка |
-|---|----------|------------|------|
+|---|---|---|---|
 | 01 | SQL-инъекция в WHERE clause (Hidden Data) | Apprentice | [Смотреть отчёт](sql-injection/01-where-clause.md) |
 | 02 | Обход входа в систему | Apprentice | [Смотреть отчёт](sql-injection/02-login-bypass.md) |
 | 03 | Определение количества столбцов | Practitioner | [Смотреть отчёт](sql-injection/03-union-columns.md) |
@@ -132,7 +140,7 @@ appsec-writeups/
 
 ### Слепые SQL-инъекции (Inferential)
 | # | Название лабы | Сложность | Ссылка |
-|---|----------|------------|------|
+|---|---|---|---|
 | 01 | Временные задержки и получение информации | Practitioner | [Смотреть отчёт](blind-sql-injection/01-blind-time-retrieval.md) |
 | 02 | Условные ответы (Boolean-based) | Practitioner | [Смотреть отчёт](blind-sql-injection/02-blind-boolean.md) |
 | 03 | Условные ошибки (Error-based) | Practitioner | [Смотреть отчёт](blind-sql-injection/03-blind-error.md) |
@@ -141,7 +149,7 @@ appsec-writeups/
 
 ### Межсайтовый скриптинг (XSS)
 | # | Название лабы | Сложность | Ссылка |
-|---|----------|------------|------|
+|---|---|---|---|
 | 01 | Отражённый XSS в HTML-контексте | Apprentice | [Смотреть отчёт](xss/01-reflected-xss.md) |
 | 02 | Хранимый XSS в HTML-контексте | Apprentice | [Смотреть отчёт](xss/02-stored-xss.md) |
 | 03 | DOM XSS в sink document.write | Apprentice | [Смотреть отчёт](xss/03-dom-xss.md) |
@@ -149,7 +157,7 @@ appsec-writeups/
 
 ### DOM-based XSS
 | # | Название лабы | Сложность | Ссылка |
-|---|----------|------------|------|
+|---|---|---|---|
 | 01 | DOM XSS в innerHTML sink через source location.search | Apprentice | [Смотреть отчёт](dom-xss/01-dom-innerhtml.md) |
 | 02 | DOM XSS в jQuery anchor href attribute sink через source location.search | Apprentice | [Смотреть отчёт](dom-xss/02-dom-jquery.md) |
 | 03 | DOM XSS в jQuery selector sink через событие hashchange | Apprentice | [Смотреть отчёт](dom-xss/03-dom-jquery-selector.md) |
@@ -157,7 +165,7 @@ appsec-writeups/
 
 ### Подделка межсайтовых запросов (CSRF)
 | # | Название лабы | Сложность | Ссылка |
-|---|----------|------------|------|
+|---|---|---|---|
 | 01 | CSRF без защит | Apprentice | [Смотреть отчёт](csrf/01-csrf-no-defenses.md) |
 | 02 | CSRF, где валидация токена зависит от метода запроса | Practitioner | [Смотреть отчёт](csrf/02-csrf-method-override.md) |
 | 03 | CSRF, где токен не привязан к сессии пользователя | Practitioner | [Смотреть отчёт](csrf/03-csrf-token-session.md) |
@@ -166,7 +174,7 @@ appsec-writeups/
 
 ### Подделка запросов на стороне сервера (SSRF)
 | # | Название лабы | Сложность | Ссылка |
-|---|----------|------------|------|
+|---|---|---|---|
 | 01 | Базовый SSRF против локального сервера | Apprentice | [Смотреть отчёт](ssrf/01-basic-ssrf-local.md) |
 | 02 | Базовый SSRF против другой бэкенд-системы | Apprentice | [Смотреть отчёт](ssrf/02-basic-ssrf-backend.md) |
 | 03 | SSRF с фильтром на основе чёрного списка | Practitioner | [Смотреть отчёт](ssrf/03-ssrf-blacklist.md) |
@@ -175,7 +183,7 @@ appsec-writeups/
 
 ### Уязвимости бизнес-логики
 | # | Название лабы | Сложность | Ссылка |
-|---|----------|------------|------|
+|---|---|---|---|
 | 01 | Чрезмерное доверие клиентским элементам управления | Apprentice | [Смотреть отчёт](blv/01-excessive-trust.md) |
 | 02 | Уязвимость высокоуровневой логики | Apprentice | [Смотреть отчёт](blv/02-high-level-logic.md) |
 | 03 | Недостаточная проверка рабочего процесса | Practitioner | [Смотреть отчёт](blv/03-workflow-validation.md) |
@@ -183,7 +191,7 @@ appsec-writeups/
 
 ### Обход путей (Path Traversal)
 | # | Название лабы | Сложность | Ссылка |
-|---|----------|------------|------|
+|---|---|---|---|
 | 01 | Обход пути к файлу, простой случай | Apprentice | [Смотреть отчёт](dt/01-simple-case.md) |
 | 02 | Обход пути, блокировка последовательностей с обходом абсолютным путём | Practitioner | [Смотреть отчёт](dt/02-absolute-path.md) |
 | 03 | Обход пути, проверка начала пути | Practitioner | [Смотреть отчёт](dt/03-prefix-validation.md) |
@@ -193,14 +201,22 @@ appsec-writeups/
 
 ### Локальное включение файлов (LFI) — Root-Me
 | # | Название лабы | Сложность | Ссылка |
-|---|----------|------------|------|
+|---|---|---|---|
 | 01 | Локальное включение файлов (обход open_basedir) | 30 pts | [Смотреть отчёт](lfi/01-lfi.md) |
 | 02 | Локальное включение файлов - Двойное кодирование | 30 pts | [Смотреть отчёт](lfi/02-lfi-double-encoding.md) |
 | 03 | Локальное включение файлов - Врапперы (zip://) | 40 pts | [Смотреть отчёт](lfi/03-lfi-wrappers.md) |
 
+### XML External Entity (XXE) — PortSwigger
+| # | Название лабы | Сложность | Ссылка |
+|---|---|---|---|
+| 01 | Эксплуатация XXE для получения файлов | Apprentice | [Смотреть отчёт](xxe/01-xxe-external-entity.md) |
+| 02 | Эксплуатация XXE для выполнения SSRF-атак | Practitioner | [Смотреть отчёт](xxe/02-xxe-ssrf.md) |
+| 03 | Эксплуатация слепой XXE через OOB DTD | Practitioner | [Смотреть отчёт](xxe/03-xxe-blind-oob-dtd.md) |
+| 04 | Эксплуатация XXE через SVG XInclude | Practitioner | [Смотреть отчёт](xxe/04-xxe-svg-xinclude.md) |
+
 ### Кликджекинг (UI Redressing) — PortSwigger
 | # | Название лабы | Сложность | Ссылка |
-|---|----------|------------|------|
+|---|---|---|---|
 | 01 | Базовый кликджекинг с защитой CSRF-токеном | Practitioner | [Смотреть отчёт](clickjacking/01-basic-clickjacking-csrf.md) |
 | 02 | Кликджекинг с предзаполнением формы из параметра URL | Practitioner | [Смотреть отчёт](clickjacking/02-clickjacking-prefilled.md) |
 | 03 | Кликджекинг со скриптом frame buster | Practitioner | [Смотреть отчёт](clickjacking/03-clickjacking-frame-buster.md) |

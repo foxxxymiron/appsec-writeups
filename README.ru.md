@@ -1,87 +1,90 @@
 # AppSec Writeups & Labs
 
-[Русская версия](README.ru.md)
+[English Version](README.md)
 
-Этот репозиторий содержит мои практические отчёты и решения лабораторных работ по веб-безопасности, в основном из **PortSwigger Web Security Academy** и **Root-Me**.
+Этот репозиторий содержит мои практические отчеты (writeups) и решения для лабораторий по веб-безопасности, в основном с **PortSwigger Web Security Academy** и **Root-Me**.
 
-Это часть моего самостоятельного плана обучения AppSec. Цель этого репозитория — документировать мой прогресс, демонстрировать практические навыки поиска и эксплуатации веб-уязвимостей, а также служить личной базой знаний.
+Это часть моего самостоятельного учебного плана по AppSec. Цель репозитория — документировать прогресс, демонстрировать практические навыки поиска и эксплуатации уязвимостей, а также служить личной базой знаний.
 
-## 🎯 Прогресс по дорожной карте
+## 🎯 Прогресс по роудмапу
 
-- [x] **Этап 3:** Клиентская часть (HTML + CSS + JS) - *Завершено в репозитории `appsec-messenger`*
-- [x] **Этап 4:** Flask Backend и Аутентификация - *Завершено в репозитории `appsec-messenger-flask`*
-- [x] **Этап 5:** База данных SQLite и CRUD - *Завершено в репозитории `appsec-messenger-flask`*
-- [x] **Этап 6:** SQL-инъекции (In-band / UNION) - *Завершено (см. папку `sql-injection/`)*
-- [x] **Этап 7:** Слепые SQL-инъекции (Time, Boolean, Error) - *Завершено (см. папку `blind-sql-injection/`)*
-- [x] **Этап 8:** Межсайтовый скриптинг (XSS) - *Завершено (см. папку `xss/`)*
-- [x] **Этап 9:** DOM-based XSS - *Завершено (см. папку `dom-xss/`)*
-- [x] **Этап 10:** Подделка межсайтовых запросов (CSRF) - *Завершено (см. папку `csrf/`)*
-- [x] **Этап 11:** Подделка запросов на стороне сервера (SSRF) - *Завершено (см. папку `ssrf/`)*
-- [x] **Этап 12:** Уязвимости бизнес-логики - *Завершено (см. папку `blv/`)*
-- [x] **Этап 13:** Обход путей (Path Traversal) - *Завершено (см. папку `dt/`)*
-- [x] **Этап 14:** Локальное включение файлов (LFI) - *Завершено (см. папку `lfi/`)*
-- [x] **Этап 15:** Кликджекинг (UI Redressing) - *Завершено (см. папку `clickjacking/`)*
-- [x] **Этап 16+:** RFI, XXE, Десериализация и др. - *Завершено*
+- [x] **Этап 3:** Клиентская часть (HTML + CSS + JS) - *Завершено (репозиторий `appsec-messenger`)*
+- [x] **Этап 4:** Flask Backend & Auth - *Завершено (репозиторий `appsec-messenger-flask`)*
+- [x] **Этап 5:** SQLite Database & CRUD - *Завершено (репозиторий `appsec-messenger-flask`)*
+- [x] **Этап 6:** SQL Injection (In-band / UNION) - *Завершено (папка `sql-injection/`)*
+- [x] **Этап 7:** Blind SQL Injection (Time, Boolean, Error) - *Завершено (папка `blind-sql-injection/`)*
+- [x] **Этап 8:** Cross-Site Scripting (XSS) - *Завершено (папка `xss/`)*
+- [x] **Этап 9:** DOM-based XSS - *Завершено (папка `dom-xss/`)*
+- [x] **Этап 10:** Cross-Site Request Forgery (CSRF) - *Завершено (папка `csrf/`)*
+- [x] **Этап 11:** Server-Side Request Forgery (SSRF) - *Завершено (папка `ssrf/`)*
+- [x] **Этап 12:** Уязвимости бизнес-логики - *Завершено (папка `blv/`)*
+- [x] **Этап 13:** Path Traversal - *Завершено (папка `dt/`)*
+- [x] **Этап 14:** File Inclusion (LFI) - *Завершено (папка `lfi/`)*
+- [x] **Этап 15:** Clickjacking (UI Redressing) - *Завершено (папка `clickjacking/`)*
+- [x] **Этап 16:** XML External Entity (XXE) - *Завершено (папка `xxe/`)*
+- [x] **Этап 17:** Race Condition - *Завершено (папка `rc/`)*
+- [ ] **Этап 18+:** IDOR и др. - *В процессе*
 
 ## 🛠 Продемонстрированные навыки
 
-- **SQL-инъекции (SQLi):** Атаки через UNION, обход аутентификации, эксфильтрация данных.
-- **Слепые SQL-инъекции:** Вывод данных через временные задержки, булевы условия и ошибки. Автоматизация через Python-скрипты.
-- **Межсайтовый скриптинг (XSS):** Отражённый, хранимый и DOM-based. Разрыв контекстов, обход HTML-кодирования, jQuery sinks.
-- **Подделка межсайтовых запросов (CSRF):** Обход отсутствующих защит, трюки с переопределением методов, уязвимости токенов сессии, обход SameSite/Referer.
-- **Подделка запросов на стороне сервера (SSRF):** Сканирование внутренних сетей, обход чёрных и белых списков, эксплуатация открытых редиректов.
-- **Уязвимости бизнес-логики:** Изменение цен, отрицательные количества, обход рабочих процессов, логические ошибки «бесконечных денег».
-- **Обход путей (Path Traversal):** Обход фильтров через абсолютные пути, нерекурсивную очистку, URL-кодирование, проверку префиксов и нулевые байты.
-- **Локальное включение файлов (LFI):** Обход ограничений `open_basedir`, двойное URL-кодирование для победы над фильтрами, PHP stream wrappers (`zip://`, `php://`, `data://`) для чтения произвольных файлов и выполнения кода через цепочки загрузки + включения.
-- **XML External Entity (XXE):** Эксплуатация разрешения внешних сущностей для чтения локальных файлов (`/etc/passwd`), выполнения SSRF против внутренних сервисов (например, метаданных облака `169.254.169.254`), проведения слепой OOB-эксфильтрации через вредоносные внешние DTD и обхода ограничений DTD с помощью `XInclude` в загрузках SVG. Меры противодействия через `defusedxml`, `lxml` (`resolve_entities=False`, `no_network=True`) и отключение `XInclude` в Apache Batik.
-- **Кликджекинг (UI Redressing):** Обход CSRF-токенов через iframe-наложения, манипуляция предзаполненными формами, обход frame-buster скриптов (`sandbox`), комбинирование кликджекинга с DOM-based XSS и многоэтапные атаки.
-- *Далее: Десериализация и др.*
+- **SQL-инъекции (SQLi):** UNION-атаки, обход авторизации, эксфильтрация данных.
+- **Слепые SQL-инъекции (Blind SQLi):** Вывод данных на основе времени (Time-based), логики (Boolean-based) и ошибок (Error-based). Автоматизация через Python-скрипты.
+- **Cross-Site Scripting (XSS):** Отраженный, Сохраненный, DOM-based. Разрыв контекста, обход HTML-кодирования, jQuery-стоки (sinks).
+- **Cross-Site Request Forgery (CSRF):** Обход отсутствующих защит, трюки с переопределением методов, уязвимости токенов сессий, обходы SameSite/Referer.
+- **Server-Side Request Forgery (SSRF):** Сканирование внутренних сетей, обход черных и белых списков, эксплуатация открытых перенаправлений.
+- **Уязвимости бизнес-логики:** Подмена цен, отрицательные количества, обход этапов оформления заказа, бесконечные деньги.
+- **Path Traversal:** Обход фильтров через абсолютные пути, нерекурсивное удаление, URL-кодирование, проверка префикса и нулевые байты.
+- **Local File Inclusion (LFI):** Обход ограничений `open_basedir`, двойное URL-кодирование для обхода фильтров, PHP-обертки (`zip://`, `php://`, `data://`) для чтения файлов и выполнения кода через цепочки загрузки файлов.
+- **XML External Entity (XXE):** Эксплуатация разрешения внешних сущностей для чтения локальных файлов (`/etc/passwd`), выполнения SSRF против внутренних сервисов (например, метаданные облака `169.254.169.254`), слепой OOB-эксфильтрации через вредоносные внешние DTD и обхода ограничений DTD с помощью `XInclude` в SVG. Защита через `defusedxml`, `lxml` (`resolve_entities=False`, `no_network=True`).
+- **Clickjacking (UI Redressing):** Обход CSRF-токенов через наложение iframe, манипуляция предзаполненными формами, обход frame-buster скриптов (`sandbox`), объединение кликджекинга с DOM-based XSS, многошаговые атаки.
+- **Race Condition:** Эксплуатация TOCTOU-уязвимостей в применении купонов, ограничениях скорости входа, перезаписи одного эндпоинта и многоэндпоинтных сценариях.
+- *В планах: IDOR и др.*
 
 ## 📂 Структура репозитория
 
 ```text
 appsec-writeups/
-├── sql-injection/            # Отчёты по In-band SQLi
+├── sql-injection/            # Отчеты по In-band SQLi
 │   ├── screenshots/
 │   └── 01-where-clause.md ...
-├── blind-sql-injection/      # Отчёты по слепым SQLi
+├── blind-sql-injection/      # Отчеты по слепым SQLi (Inferential)
 │   ├── screenshots/
-│   ├── scripts/              # Скрипты автоматизации эксплойтов
+│   ├── scripts/              # Скрипты для автоматизации эксплуатации
 │   ├── 01-blind-time-retrieval.md
 │   └── ...
-├── xss/                      # Отчёты по XSS (Reflected / Stored)
+├── xss/                      # Отчеты по Cross-Site Scripting (Reflected / Stored)
 │   ├── screenshots/
 │   ├── 01-reflected-xss.md
 │   ├── 02-stored-xss.md
 │   ├── 03-dom-xss.md
 │   └── 04-attribute-xss.md
-├── dom-xss/                  # Отчёты по DOM-based XSS
+├── dom-xss/                  # Отчеты по DOM-based XSS
 │   ├── screenshots/
 │   ├── 01-dom-innerhtml.md
 │   ├── 02-dom-jquery.md
 │   ├── 03-dom-jquery-selector.md
 │   └── 04-document-write-select.md
-├── csrf/                     # Отчёты по CSRF
+├── csrf/                     # Отчеты по CSRF
 │   ├── screenshots/
 │   ├── 01-csrf-no-defenses.md
 │   ├── 02-csrf-method-override.md
 │   ├── 03-csrf-token-session.md
 │   ├── 04-csrf-samesite-lax.md
 │   └── 05-csrf-referer-validation.md
-├── ssrf/                     # Отчёты по SSRF
+├── ssrf/                     # Отчеты по SSRF
 │   ├── screenshots/
 │   ├── 01-basic-ssrf-local.md
 │   ├── 02-basic-ssrf-backend.md
 │   ├── 03-ssrf-blacklist.md
 │   ├── 04-ssrf-open-redirect.md
 │   └── 05-ssrf-whitelist.md
-├── blv/                      # Уязвимости бизнес-логики
+├── blv/                      # Отчеты по уязвимостям бизнес-логики
 │   ├── screenshots/
 │   ├── 01-excessive-trust.md
 │   ├── 02-high-level-logic.md
 │   ├── 03-workflow-validation.md
 │   └── 04-infinite-money.md
-├── dt/                       # Отчёты по Path Traversal
+├── dt/                       # Отчеты по Path Traversal
 │   ├── screenshots/
 │   ├── 01-simple-case.md
 │   ├── 02-absolute-path.md
@@ -89,7 +92,7 @@ appsec-writeups/
 │   ├── 04-non-recursive.md
 │   ├── 05-url-decode.md
 │   └── 06-null-byte.md
-├── lfi/                      # Отчёты по LFI (Root-Me)
+├── lfi/                      # Отчеты по Local File Inclusion (Root-Me)
 │   ├── screenshots/
 │   ├── 01-lfi.md
 │   ├── 01-lfi.ru.md
@@ -97,132 +100,149 @@ appsec-writeups/
 │   ├── 02-lfi-double-encoding.ru.md
 │   ├── 03-lfi-wrappers.md
 │   └── 03-lfi-wrappers.ru.md
-├── clickjacking/             # Отчёты по кликджекингу (PortSwigger)
+├── clickjacking/             # Отчеты по Clickjacking (PortSwigger)
 │   ├── screenshots/
-│   ├── 01-basic-clickjacking-csrf.ru.md
-│   ├── 02-clickjacking-prefilled.ru.md
-│   ├── 03-clickjacking-frame-buster.ru.md
-│   ├── 04-clickjacking-dom-xss.ru.md
-│   ├── 05-multistep-clickjacking.ru.md
 │   ├── 01-basic-clickjacking-csrf.md
+│   ├── 01-basic-clickjacking-csrf.ru.md
 │   ├── 02-clickjacking-prefilled.md
+│   ├── 02-clickjacking-prefilled.ru.md
 │   ├── 03-clickjacking-frame-buster.md
+│   ├── 03-clickjacking-frame-buster.ru.md
 │   ├── 04-clickjacking-dom-xss.md
-│   └── 05-multistep-clickjacking.md
-├── xxe/                      # Отчёты по XML External Entity (XXE) (PortSwigger)
+│   ├── 04-clickjacking-dom-xss.ru.md
+│   ├── 05-multistep-clickjacking.md
+│   └── 05-multistep-clickjacking.ru.md
+├── xxe/                      # Отчеты по XML External Entity (PortSwigger)
 │   ├── screenshots/
 │   ├── 01-xxe-external-entity.md
 │   ├── 02-xxe-ssrf.md
 │   ├── 03-xxe-blind-oob-dtd.md
 │   └── 04-xxe-svg-xinclude.md
+├── rc/                       # Отчеты по Race Condition (PortSwigger)
+│   ├── screenshots/
+│   ├── 01-limit-overrun.md
+│   ├── 01-limit-overrun.ru.md
+│   ├── 02-rate-limit-bypass.md
+│   ├── 02-rate-limit-bypass.ru.md
+│   ├── 03-single-endpoint.md
+│   └── 04-multi-endpoint.md
 └── README.md
-markdown
-Копировать
+```
+
 ## 📝 Методология
 
-Для каждой лабы отчёт следует стандартной структуре:
-1. **Анализ уязвимости:** Понимание первопричины и backend-запроса.
-2. **Шаги эксплуатации:** Точные пейлоады и логика их работы.
-3. **Доказательства:** Скриншоты Proof-of-concept (PoC), демонстрирующие успешную атаку.
-4. **Меры по устранению:** Как уязвимость должна быть исправлена в исходном коде.
+Для каждой лаборатории отчет имеет стандартную структуру:
 
-## 📚 Индекс лабораторных работ
+1. **Анализ уязвимости:** Понимание корневой причины и уязвимого кода.
+2. **Шаги эксплуатации:** Точные пейлоады и логика их работы.
+3. **Доказательства (PoC):** Скриншоты, демонстрирующие успешную атаку.
+4. **Меры защиты (Mitigation):** Как уязвимость должна быть исправлена в исходном коде.
+
+## 📚 Индекс лабораторий
 
 ### SQL-инъекции (In-band)
-| # | Название лабы | Сложность | Ссылка |
+| # | Название | Сложность | Ссылка |
 |---|---|---|---|
-| 01 | SQL-инъекция в WHERE clause (Hidden Data) | Apprentice | [Смотреть отчёт](sql-injection/01-where-clause.md) |
-| 02 | Обход входа в систему | Apprentice | [Смотреть отчёт](sql-injection/02-login-bypass.md) |
-| 03 | Определение количества столбцов | Practitioner | [Смотреть отчёт](sql-injection/03-union-columns.md) |
-| 04 | Поиск столбца с текстом | Practitioner | [Смотреть отчёт](sql-injection/04-union-find-text.md) |
-| 05 | Получение данных из других таблиц | Practitioner | [Смотреть отчёт](sql-injection/05-union-retrieve-data.md) |
-| 06 | Получение нескольких значений в одном столбце | Practitioner | [Смотреть отчёт](sql-injection/06-union-single-column.md) |
+| 01 | SQL injection in WHERE clause (Hidden Data) | Apprentice | [View Writeup](sql-injection/01-where-clause.md) |
+| 02 | Login Bypass | Apprentice | [View Writeup](sql-injection/02-login-bypass.md) |
+| 03 | Determining the number of columns | Practitioner | [View Writeup](sql-injection/03-union-columns.md) |
+| 04 | Finding a column containing text | Practitioner | [View Writeup](sql-injection/04-union-find-text.md) |
+| 05 | Retrieving data from other tables | Practitioner | [View Writeup](sql-injection/05-union-retrieve-data.md) |
+| 06 | Retrieving multiple values in a single column | Practitioner | [View Writeup](sql-injection/06-union-single-column.md) |
 
 ### Слепые SQL-инъекции (Inferential)
-| # | Название лабы | Сложность | Ссылка |
+| # | Название | Сложность | Ссылка |
 |---|---|---|---|
-| 01 | Временные задержки и получение информации | Practitioner | [Смотреть отчёт](blind-sql-injection/01-blind-time-retrieval.md) |
-| 02 | Условные ответы (Boolean-based) | Practitioner | [Смотреть отчёт](blind-sql-injection/02-blind-boolean.md) |
-| 03 | Условные ошибки (Error-based) | Practitioner | [Смотреть отчёт](blind-sql-injection/03-blind-error.md) |
-| 04 | Полный дамп БД (Автоматизация) | Custom | [Смотреть отчёт](blind-sql-injection/04-full-db-dump.md) |
-| 05 | Сравнение методов защиты | Theory | [Смотреть отчёт](blind-sql-injection/05-protection-methods.md) |
+| 01 | Time delays and information retrieval | Practitioner | [View Writeup](blind-sql-injection/01-blind-time-retrieval.md) |
+| 02 | Conditional responses (Boolean-based) | Practitioner | [View Writeup](blind-sql-injection/02-blind-boolean.md) |
+| 03 | Conditional errors (Error-based) | Practitioner | [View Writeup](blind-sql-injection/03-blind-error.md) |
+| 04 | Full Database Dump (Automation) | Custom | [View Writeup](blind-sql-injection/04-full-db-dump.md) |
+| 05 | Protection Methods Comparison | Theory | [View Writeup](blind-sql-injection/05-protection-methods.md) |
 
-### Межсайтовый скриптинг (XSS)
-| # | Название лабы | Сложность | Ссылка |
+### Cross-Site Scripting (XSS)
+| # | Название | Сложность | Ссылка |
 |---|---|---|---|
-| 01 | Отражённый XSS в HTML-контексте | Apprentice | [Смотреть отчёт](xss/01-reflected-xss.md) |
-| 02 | Хранимый XSS в HTML-контексте | Apprentice | [Смотреть отчёт](xss/02-stored-xss.md) |
-| 03 | DOM XSS в sink document.write | Apprentice | [Смотреть отчёт](xss/03-dom-xss.md) |
-| 04 | Отражённый XSS в атрибуте | Practitioner | [Смотреть отчёт](xss/04-attribute-xss.md) |
+| 01 | Reflected XSS into HTML context | Apprentice | [View Writeup](xss/01-reflected-xss.md) |
+| 02 | Stored XSS into HTML context | Apprentice | [View Writeup](xss/02-stored-xss.md) |
+| 03 | DOM XSS in document.write sink | Apprentice | [View Writeup](xss/03-dom-xss.md) |
+| 04 | Reflected XSS into attribute | Practitioner | [View Writeup](xss/04-attribute-xss.md) |
 
 ### DOM-based XSS
-| # | Название лабы | Сложность | Ссылка |
+| # | Название | Сложность | Ссылка |
 |---|---|---|---|
-| 01 | DOM XSS в innerHTML sink через source location.search | Apprentice | [Смотреть отчёт](dom-xss/01-dom-innerhtml.md) |
-| 02 | DOM XSS в jQuery anchor href attribute sink через source location.search | Apprentice | [Смотреть отчёт](dom-xss/02-dom-jquery.md) |
-| 03 | DOM XSS в jQuery selector sink через событие hashchange | Apprentice | [Смотреть отчёт](dom-xss/03-dom-jquery-selector.md) |
-| 04 | DOM XSS в document.write sink через source location.search внутри select | Practitioner | [Смотреть отчёт](dom-xss/04-document-write-select.md) |
+| 01 | DOM XSS in innerHTML sink using source location.search | Apprentice | [View Writeup](dom-xss/01-dom-innerhtml.md) |
+| 02 | DOM XSS in jQuery anchor href attribute sink using location.search source | Apprentice | [View Writeup](dom-xss/02-dom-jquery.md) |
+| 03 | DOM XSS in jQuery selector sink using a hashchange event | Apprentice | [View Writeup](dom-xss/03-dom-jquery-selector.md) |
+| 04 | DOM XSS in document.write sink using source location.search inside a select element | Practitioner | [View Writeup](dom-xss/04-document-write-select.md) |
 
-### Подделка межсайтовых запросов (CSRF)
-| # | Название лабы | Сложность | Ссылка |
+### Cross-Site Request Forgery (CSRF)
+| # | Название | Сложность | Ссылка |
 |---|---|---|---|
-| 01 | CSRF без защит | Apprentice | [Смотреть отчёт](csrf/01-csrf-no-defenses.md) |
-| 02 | CSRF, где валидация токена зависит от метода запроса | Practitioner | [Смотреть отчёт](csrf/02-csrf-method-override.md) |
-| 03 | CSRF, где токен не привязан к сессии пользователя | Practitioner | [Смотреть отчёт](csrf/03-csrf-token-session.md) |
-| 04 | Обход SameSite Lax через переопределение метода | Practitioner | [Смотреть отчёт](csrf/04-csrf-samesite-lax.md) |
-| 05 | CSRF, где валидация Referer зависит от наличия заголовка | Practitioner | [Смотреть отчёт](csrf/05-csrf-referer-validation.md) |
+| 01 | CSRF vulnerability with no defenses | Apprentice | [View Writeup](csrf/01-csrf-no-defenses.md) |
+| 02 | CSRF where token validation depends on request method | Practitioner | [View Writeup](csrf/02-csrf-method-override.md) |
+| 03 | CSRF where token is not tied to user session | Practitioner | [View Writeup](csrf/03-csrf-token-session.md) |
+| 04 | SameSite Lax bypass via method override | Practitioner | [View Writeup](csrf/04-csrf-samesite-lax.md) |
+| 05 | CSRF where Referer validation depends on header being present | Practitioner | [View Writeup](csrf/05-csrf-referer-validation.md) |
 
-### Подделка запросов на стороне сервера (SSRF)
-| # | Название лабы | Сложность | Ссылка |
+### Server-Side Request Forgery (SSRF)
+| # | Название | Сложность | Ссылка |
 |---|---|---|---|
-| 01 | Базовый SSRF против локального сервера | Apprentice | [Смотреть отчёт](ssrf/01-basic-ssrf-local.md) |
-| 02 | Базовый SSRF против другой бэкенд-системы | Apprentice | [Смотреть отчёт](ssrf/02-basic-ssrf-backend.md) |
-| 03 | SSRF с фильтром на основе чёрного списка | Practitioner | [Смотреть отчёт](ssrf/03-ssrf-blacklist.md) |
-| 04 | SSRF с обходом фильтра через открытый редирект | Practitioner | [Смотреть отчёт](ssrf/04-ssrf-open-redirect.md) |
-| 05 | SSRF с фильтром на основе белого списка | Expert | [Смотреть отчёт](ssrf/05-ssrf-whitelist.md) |
+| 01 | Basic SSRF against the local server | Apprentice | [View Writeup](ssrf/01-basic-ssrf-local.md) |
+| 02 | Basic SSRF against another back-end system | Apprentice | [View Writeup](ssrf/02-basic-ssrf-backend.md) |
+| 03 | SSRF with blacklist-based input filter | Practitioner | [View Writeup](ssrf/03-ssrf-blacklist.md) |
+| 04 | SSRF with filter bypass via open redirection vulnerability | Practitioner | [View Writeup](ssrf/04-ssrf-open-redirect.md) |
+| 05 | SSRF with whitelist-based input filter | Expert | [View Writeup](ssrf/05-ssrf-whitelist.md) |
 
-### Уязвимости бизнес-логики
-| # | Название лабы | Сложность | Ссылка |
+### Уязвимости бизнес-логики (Business Logic)
+| # | Название | Сложность | Ссылка |
 |---|---|---|---|
-| 01 | Чрезмерное доверие клиентским элементам управления | Apprentice | [Смотреть отчёт](blv/01-excessive-trust.md) |
-| 02 | Уязвимость высокоуровневой логики | Apprentice | [Смотреть отчёт](blv/02-high-level-logic.md) |
-| 03 | Недостаточная проверка рабочего процесса | Practitioner | [Смотреть отчёт](blv/03-workflow-validation.md) |
-| 04 | Логическая ошибка «бесконечных денег» | Practitioner | [Смотреть отчёт](blv/04-infinite-money.md) |
+| 01 | Excessive trust in client-side controls | Apprentice | [View Writeup](blv/01-excessive-trust.md) |
+| 02 | High-level logic vulnerability | Apprentice | [View Writeup](blv/02-high-level-logic.md) |
+| 03 | Insufficient workflow validation | Practitioner | [View Writeup](blv/03-workflow-validation.md) |
+| 04 | Infinite money logic flaw | Practitioner | [View Writeup](blv/04-infinite-money.md) |
 
-### Обход путей (Path Traversal)
-| # | Название лабы | Сложность | Ссылка |
+### Path Traversal
+| # | Название | Сложность | Ссылка |
 |---|---|---|---|
-| 01 | Обход пути к файлу, простой случай | Apprentice | [Смотреть отчёт](dt/01-simple-case.md) |
-| 02 | Обход пути, блокировка последовательностей с обходом абсолютным путём | Practitioner | [Смотреть отчёт](dt/02-absolute-path.md) |
-| 03 | Обход пути, проверка начала пути | Practitioner | [Смотреть отчёт](dt/03-prefix-validation.md) |
-| 04 | Обход пути, нерекурсивная очистка последовательностей | Practitioner | [Смотреть отчёт](dt/04-non-recursive.md) |
-| 05 | Обход пути, очистка последовательностей с избыточным URL-декодированием | Practitioner | [Смотреть отчёт](dt/05-url-decode.md) |
-| 06 | Обход пути, проверка расширения файла с обходом нулевым байтом | Practitioner | [Смотреть отчёт](dt/06-null-byte.md) |
+| 01 | File path traversal, simple case | Apprentice | [View Writeup](dt/01-simple-case.md) |
+| 02 | File path traversal, traversal sequences blocked with absolute path bypass | Practitioner | [View Writeup](dt/02-absolute-path.md) |
+| 03 | File path traversal, validation of start of path | Practitioner | [View Writeup](dt/03-prefix-validation.md) |
+| 04 | File path traversal, traversal sequences stripped non-recursively | Practitioner | [View Writeup](dt/04-non-recursive.md) |
+| 05 | File path traversal, traversal sequences stripped with superfluous URL-decode | Practitioner | [View Writeup](dt/05-url-decode.md) |
+| 06 | File path traversal, validation of file extension with null byte bypass | Practitioner | [View Writeup](dt/06-null-byte.md) |
 
-### Локальное включение файлов (LFI) — Root-Me
-| # | Название лабы | Сложность | Ссылка |
+### Local File Inclusion (LFI) — Root-Me
+| # | Название | Сложность | Ссылка |
 |---|---|---|---|
-| 01 | Локальное включение файлов (обход open_basedir) | 30 pts | [Смотреть отчёт](lfi/01-lfi.md) |
-| 02 | Локальное включение файлов - Двойное кодирование | 30 pts | [Смотреть отчёт](lfi/02-lfi-double-encoding.md) |
-| 03 | Локальное включение файлов - Врапперы (zip://) | 40 pts | [Смотреть отчёт](lfi/03-lfi-wrappers.md) |
+| 01 | Local File Inclusion (open_basedir bypass) | 30 pts | [View Writeup](lfi/01-lfi.md) |
+| 02 | Local File Inclusion - Double Encoding | 30 pts | [View Writeup](lfi/02-lfi-double-encoding.md) |
+| 03 | Local File Inclusion - Wrappers (zip://) | 40 pts | [View Writeup](lfi/03-lfi-wrappers.md) |
 
 ### XML External Entity (XXE) — PortSwigger
-| # | Название лабы | Сложность | Ссылка |
+| # | Название | Сложность | Ссылка |
 |---|---|---|---|
-| 01 | Эксплуатация XXE для получения файлов | Apprentice | [Смотреть отчёт](xxe/01-xxe-external-entity.md) |
-| 02 | Эксплуатация XXE для выполнения SSRF-атак | Practitioner | [Смотреть отчёт](xxe/02-xxe-ssrf.md) |
-| 03 | Эксплуатация слепой XXE через OOB DTD | Practitioner | [Смотреть отчёт](xxe/03-xxe-blind-oob-dtd.md) |
-| 04 | Эксплуатация XXE через SVG XInclude | Practitioner | [Смотреть отчёт](xxe/04-xxe-svg-xinclude.md) |
+| 01 | Exploiting XXE to retrieve files | Apprentice | [View Writeup](xxe/01-xxe-external-entity.md) |
+| 02 | Exploiting XXE to perform SSRF attacks | Practitioner | [View Writeup](xxe/02-xxe-ssrf.md) |
+| 03 | Exploiting blind XXE using OOB DTD | Practitioner | [View Writeup](xxe/03-xxe-blind-oob-dtd.md) |
+| 04 | Exploiting XXE via SVG XInclude | Practitioner | [View Writeup](xxe/04-xxe-svg-xinclude.md) |
 
-### Кликджекинг (UI Redressing) — PortSwigger
-| # | Название лабы | Сложность | Ссылка |
+### Clickjacking (UI Redressing) — PortSwigger
+| # | Название | Сложность | Ссылка |
 |---|---|---|---|
-| 01 | Базовый кликджекинг с защитой CSRF-токеном | Practitioner | [Смотреть отчёт](clickjacking/01-basic-clickjacking-csrf.md) |
-| 02 | Кликджекинг с предзаполнением формы из параметра URL | Practitioner | [Смотреть отчёт](clickjacking/02-clickjacking-prefilled.md) |
-| 03 | Кликджекинг со скриптом frame buster | Practitioner | [Смотреть отчёт](clickjacking/03-clickjacking-frame-buster.md) |
-| 04 | Эксплуатация кликджекинга для запуска DOM-based XSS | Practitioner | [Смотреть отчёт](clickjacking/04-clickjacking-dom-xss.md) |
-| 05 | Многоэтапный кликджекинг | Practitioner | [Смотреть отчёт](clickjacking/05-multistep-clickjacking.md) |
+| 01 | Basic clickjacking with CSRF token protection | Practitioner | [View Writeup](clickjacking/01-basic-clickjacking-csrf.md) |
+| 02 | Clickjacking with form input data prefilled from a URL parameter | Practitioner | [View Writeup](clickjacking/02-clickjacking-prefilled.md) |
+| 03 | Clickjacking with a frame buster script | Practitioner | [View Writeup](clickjacking/03-clickjacking-frame-buster.md) |
+| 04 | Exploiting clickjacking vulnerability to trigger DOM-based XSS | Practitioner | [View Writeup](clickjacking/04-clickjacking-dom-xss.md) |
+| 05 | Multistep clickjacking | Practitioner | [View Writeup](clickjacking/05-multistep-clickjacking.md) |
+
+### Race Condition — PortSwigger
+| # | Название | Сложность | Ссылка |
+|---|---|---|---|
+| 01 | Limit overrun race conditions | Practitioner | [View Writeup](rc/01-limit-overrun.md) |
+| 02 | Bypassing rate limits via race conditions | Practitioner | [View Writeup](rc/02-rate-limit-bypass.md) |
+| 03 | Single-endpoint race conditions | Practitioner | [View Writeup](rc/03-single-endpoint.md) |
+| 04 | Multi-endpoint race conditions | Practitioner | [View Writeup](rc/04-multi-endpoint.md) |
 
 ---
 
-*Отказ от ответственности: Все атаки проводились на легальных, преднамеренно уязвимых средах, предоставленных PortSwigger Web Security Academy и Root-Me. Эти знания предназначены исключительно для образовательных и защитных целей.*
+*Отказ от ответственности: Все атаки проводились на легальных, намеренно уязвимых средах, предоставленных PortSwigger Web Security Academy и Root-Me. Эти знания предназначены исключительно для образовательных и защитных целей.*

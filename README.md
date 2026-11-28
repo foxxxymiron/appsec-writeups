@@ -21,7 +21,9 @@ It is part of my self-paced AppSec learning roadmap. The goal of this repository
 - [x] **Stage 13:** Path Traversal - *Completed (see `dt/` folder)*
 - [x] **Stage 14:** File Inclusion (LFI) - *Completed (see `lfi/` folder)*
 - [x] **Stage 15:** Clickjacking (UI Redressing) - *Completed (see `clickjacking/` folder)*
-- [x] **Stage 16+:** RFI, XXE, Deserialization, etc. - *Completed*
+- [x] **Stage 16:** XML External Entity (XXE) - *Completed (see `xxe/` folder)*
+- [x] **Stage 17:** Race Condition - *Completed (see `rc/` folder)*
+- [ ] **Stage 18+:** IDOR, etc. - *In progress*
 
 ## 🛠 Skills Demonstrated
 
@@ -35,7 +37,8 @@ It is part of my self-paced AppSec learning roadmap. The goal of this repository
 - **Local File Inclusion (LFI):** Bypassing `open_basedir` restrictions, double URL encoding to defeat traversal filters, PHP stream wrappers (`zip://`, `php://`, `data://`) to read arbitrary files and execute arbitrary code through file upload + inclusion chains.
 - **XML External Entity (XXE):** Exploiting external entity resolution to read local files (`/etc/passwd`), perform SSRF against internal services (e.g., cloud metadata at `169.254.169.254`), conduct blind OOB exfiltration via malicious external DTDs, and bypass DTD restrictions using `XInclude` in SVG uploads. Mitigation via `defusedxml`, `lxml` (`resolve_entities=False`, `no_network=True`), and disabling Apache Batik `XInclude`.
 - **Clickjacking (UI Redressing):** Bypassing CSRF tokens via iframe overlays, pre-filled form manipulation, frame-buster script bypasses (`sandbox`), chaining clickjacking with DOM-based XSS, and multistep clickjacking attacks.
-- *More to come: Deserialization, etc.*
+- **Race Condition:** Exploiting TOCTOU flaws in coupon applications, login rate limits, single-endpoint overwrites, and multi-endpoint workflows.
+- *More to come: IDOR, etc.*
 
 ## 📂 Repository Structure
 
@@ -115,7 +118,17 @@ appsec-writeups/
 │   ├── 02-xxe-ssrf.md
 │   ├── 03-xxe-blind-oob-dtd.md
 │   └── 04-xxe-svg-xinclude.md
+├── rc/                       # Race Condition writeups (PortSwigger)
+│   ├── screenshots/
+│   ├── 01-limit-overrun.md
+│   ├── 01-limit-overrun.ru.md
+│   ├── 02-rate-limit-bypass.md
+│   ├── 02-rate-limit-bypass.ru.md
+│   ├── 03-single-endpoint.md
+│   └── 04-multi-endpoint.md
 └── README.md
+```
+
 ## 📝 Methodology
 
 For each lab, the writeup follows a standard structure:
@@ -221,6 +234,14 @@ For each lab, the writeup follows a standard structure:
 | 03 | Clickjacking with a frame buster script | Practitioner | [View Writeup](clickjacking/03-clickjacking-frame-buster.md) |
 | 04 | Exploiting clickjacking vulnerability to trigger DOM-based XSS | Practitioner | [View Writeup](clickjacking/04-clickjacking-dom-xss.md) |
 | 05 | Multistep clickjacking | Practitioner | [View Writeup](clickjacking/05-multistep-clickjacking.md) |
+
+### Race Condition — PortSwigger
+| # | Lab Name | Difficulty | Link |
+|---|---|---|---|
+| 01 | Limit overrun race conditions | Practitioner | [View Writeup](rc/01-limit-overrun.md) |
+| 02 | Bypassing rate limits via race conditions | Practitioner | [View Writeup](rc/02-rate-limit-bypass.md) |
+| 03 | Single-endpoint race conditions | Practitioner | [View Writeup](rc/03-single-endpoint.md) |
+| 04 | Multi-endpoint race conditions | Practitioner | [View Writeup](rc/04-multi-endpoint.md) |
 
 ---
 

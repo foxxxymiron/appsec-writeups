@@ -23,7 +23,8 @@
 - [x] **Этап 15:** Clickjacking (UI Redressing) - *Завершено (папка `clickjacking/`)*
 - [x] **Этап 16:** XML External Entity (XXE) - *Завершено (папка `xxe/`)*
 - [x] **Этап 17:** Race Condition - *Завершено (папка `rc/`)*
-- [ ] **Этап 18+:** IDOR и др. - *В процессе*
+- [x] **Этап 18:** Insecure Direct Object Reference (IDOR) - *Завершено (папка `idor/`)*
+- [ ] **Этап 19+:** File Upload и др. - *В процессе*
 
 ## 🛠 Продемонстрированные навыки
 
@@ -38,7 +39,8 @@
 - **XML External Entity (XXE):** Эксплуатация разрешения внешних сущностей для чтения локальных файлов (`/etc/passwd`), выполнения SSRF против внутренних сервисов (например, метаданные облака `169.254.169.254`), слепой OOB-эксфильтрации через вредоносные внешние DTD и обхода ограничений DTD с помощью `XInclude` в SVG. Защита через `defusedxml`, `lxml` (`resolve_entities=False`, `no_network=True`).
 - **Clickjacking (UI Redressing):** Обход CSRF-токенов через наложение iframe, манипуляция предзаполненными формами, обход frame-buster скриптов (`sandbox`), объединение кликджекинга с DOM-based XSS, многошаговые атаки.
 - **Race Condition:** Эксплуатация TOCTOU-уязвимостей в применении купонов, ограничениях скорости входа, перезаписи одного эндпоинта и многоэндпоинтных сценариях.
-- *В планах: IDOR и др.*
+- **Insecure Direct Object Reference (IDOR):** Горизонтальное и вертикальное повышение привилегий через клиентские ID, куки ролей, утечку данных в редиректах, раскрытие паролей и обход контроля доступа на основе HTTP-методов.
+- *В планах: File Upload и др.*
 
 ## 📂 Структура репозитория
 
@@ -126,6 +128,20 @@ appsec-writeups/
 │   ├── 02-rate-limit-bypass.ru.md
 │   ├── 03-single-endpoint.md
 │   └── 04-multi-endpoint.md
+├── idor/                     # Отчеты по IDOR (PortSwigger)
+│   ├── screenshots/
+│   ├── 01-role-cookie.md
+│   ├── 01-role-cookie.ru.md
+│   ├── 02-user-id-parameter.md
+│   ├── 02-user-id-parameter.ru.md
+│   ├── 03-user-id-guid.md
+│   ├── 03-user-id-guid.ru.md
+│   ├── 04-user-id-redirect-leak.md
+│   ├── 04-user-id-redirect-leak.ru.md
+│   ├── 05-user-id-password-disclosure.md
+│   ├── 05-user-id-password-disclosure.ru.md
+│   ├── 06-method-based-access-control.md
+│   └── 06-method-based-access-control.ru.md
 └── README.md
 ```
 
@@ -242,6 +258,16 @@ appsec-writeups/
 | 02 | Bypassing rate limits via race conditions | Practitioner | [View Writeup](rc/02-rate-limit-bypass.md) |
 | 03 | Single-endpoint race conditions | Practitioner | [View Writeup](rc/03-single-endpoint.md) |
 | 04 | Multi-endpoint race conditions | Practitioner | [View Writeup](rc/04-multi-endpoint.md) |
+
+### Insecure Direct Object Reference (IDOR) — PortSwigger
+| # | Название | Сложность | Ссылка |
+|---|---|---|---|
+| 01 | User role controlled by request parameter | Apprentice | [View Writeup](idor/01-role-cookie.md) |
+| 02 | User ID controlled by request parameter | Apprentice | [View Writeup](idor/02-user-id-parameter.md) |
+| 03 | User ID controlled by request parameter, with unpredictable user IDs | Apprentice | [View Writeup](idor/03-user-id-guid.md) |
+| 04 | User ID controlled by request parameter with data leakage in redirect | Apprentice | [View Writeup](idor/04-user-id-redirect-leak.md) |
+| 05 | User ID controlled by request parameter with password disclosure | Apprentice | [View Writeup](idor/05-user-id-password-disclosure.md) |
+| 06 | Method-based access control can be circumvented | Practitioner | [View Writeup](idor/06-method-based-access-control.md) |
 
 ---
 

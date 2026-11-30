@@ -23,7 +23,8 @@ It is part of my self-paced AppSec learning roadmap. The goal of this repository
 - [x] **Stage 15:** Clickjacking (UI Redressing) - *Completed (see `clickjacking/` folder)*
 - [x] **Stage 16:** XML External Entity (XXE) - *Completed (see `xxe/` folder)*
 - [x] **Stage 17:** Race Condition - *Completed (see `rc/` folder)*
-- [ ] **Stage 18+:** IDOR, etc. - *In progress*
+- [x] **Stage 18:** Insecure Direct Object Reference (IDOR) - *Completed (see `idor/` folder)*
+- [ ] **Stage 19+:** File Upload, etc. - *In progress*
 
 ## 🛠 Skills Demonstrated
 
@@ -38,7 +39,8 @@ It is part of my self-paced AppSec learning roadmap. The goal of this repository
 - **XML External Entity (XXE):** Exploiting external entity resolution to read local files (`/etc/passwd`), perform SSRF against internal services (e.g., cloud metadata at `169.254.169.254`), conduct blind OOB exfiltration via malicious external DTDs, and bypass DTD restrictions using `XInclude` in SVG uploads. Mitigation via `defusedxml`, `lxml` (`resolve_entities=False`, `no_network=True`), and disabling Apache Batik `XInclude`.
 - **Clickjacking (UI Redressing):** Bypassing CSRF tokens via iframe overlays, pre-filled form manipulation, frame-buster script bypasses (`sandbox`), chaining clickjacking with DOM-based XSS, and multistep clickjacking attacks.
 - **Race Condition:** Exploiting TOCTOU flaws in coupon applications, login rate limits, single-endpoint overwrites, and multi-endpoint workflows.
-- *More to come: IDOR, etc.*
+- **Insecure Direct Object Reference (IDOR):** Horizontal and vertical privilege escalation via client-controlled IDs, role cookies, redirect data leakage, password disclosure, and method-based access control bypasses.
+- *More to come: File Upload, etc.*
 
 ## 📂 Repository Structure
 
@@ -126,6 +128,20 @@ appsec-writeups/
 │   ├── 02-rate-limit-bypass.ru.md
 │   ├── 03-single-endpoint.md
 │   └── 04-multi-endpoint.md
+├── idor/                     # IDOR writeups (PortSwigger)
+│   ├── screenshots/
+│   ├── 01-role-cookie.md
+│   ├── 01-role-cookie.ru.md
+│   ├── 02-user-id-parameter.md
+│   ├── 02-user-id-parameter.ru.md
+│   ├── 03-user-id-guid.md
+│   ├── 03-user-id-guid.ru.md
+│   ├── 04-user-id-redirect-leak.md
+│   ├── 04-user-id-redirect-leak.ru.md
+│   ├── 05-user-id-password-disclosure.md
+│   ├── 05-user-id-password-disclosure.ru.md
+│   ├── 06-method-based-access-control.md
+│   └── 06-method-based-access-control.ru.md
 └── README.md
 ```
 
@@ -242,6 +258,16 @@ For each lab, the writeup follows a standard structure:
 | 02 | Bypassing rate limits via race conditions | Practitioner | [View Writeup](rc/02-rate-limit-bypass.md) |
 | 03 | Single-endpoint race conditions | Practitioner | [View Writeup](rc/03-single-endpoint.md) |
 | 04 | Multi-endpoint race conditions | Practitioner | [View Writeup](rc/04-multi-endpoint.md) |
+
+### Insecure Direct Object Reference (IDOR) — PortSwigger
+| # | Lab Name | Difficulty | Link |
+|---|---|---|---|
+| 01 | User role controlled by request parameter | Apprentice | [View Writeup](idor/01-role-cookie.md) |
+| 02 | User ID controlled by request parameter | Apprentice | [View Writeup](idor/02-user-id-parameter.md) |
+| 03 | User ID controlled by request parameter, with unpredictable user IDs | Apprentice | [View Writeup](idor/03-user-id-guid.md) |
+| 04 | User ID controlled by request parameter with data leakage in redirect | Apprentice | [View Writeup](idor/04-user-id-redirect-leak.md) |
+| 05 | User ID controlled by request parameter with password disclosure | Apprentice | [View Writeup](idor/05-user-id-password-disclosure.md) |
+| 06 | Method-based access control can be circumvented | Practitioner | [View Writeup](idor/06-method-based-access-control.md) |
 
 ---
 

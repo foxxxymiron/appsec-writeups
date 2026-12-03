@@ -4,27 +4,29 @@
 
 This repository contains my practical writeups and solutions for web security labs, primarily from **PortSwigger Web Security Academy** and **Root-Me**.
 
-It is part of my self-paced AppSec learning roadmap. The goal of this repository is to document my progress, demonstrate hands-on skills in identifying and exploiting web vulnerabilities, and serve as a personal knowledge base.
+It is part of my self-paced AppSec learning roadmap. The goal of this repository is to document my progress, demonstrate hands-on skills in identifying and exploiting web vulnerabilities, and serve as a personal knowledge base. The roadmap directly corresponds to the **AppSec Training Course Plan**.
 
 ## 🎯 Roadmap Progress
 
-- [x] **Stage 3:** Client-side part (HTML + CSS + JS) - *Completed in `appsec-messenger` repo*
-- [x] **Stage 4:** Flask Backend & Auth - *Completed in `appsec-messenger-flask` repo*
-- [x] **Stage 5:** SQLite Database & CRUD - *Completed in `appsec-messenger-flask` repo*
-- [x] **Stage 6:** SQL Injection (In-band / UNION) - *Completed (see `sql-injection/` folder)*
-- [x] **Stage 7:** Blind SQL Injection (Time, Boolean, Error) - *Completed (see `blind-sql-injection/` folder)*
-- [x] **Stage 8:** Cross-Site Scripting (XSS) - *Completed (see `xss/` folder)*
-- [x] **Stage 9:** DOM-based XSS - *Completed (see `dom-xss/` folder)*
-- [x] **Stage 10:** Cross-Site Request Forgery (CSRF) - *Completed (see `csrf/` folder)*
-- [x] **Stage 11:** Server-Side Request Forgery (SSRF) - *Completed (see `ssrf/` folder)*
-- [x] **Stage 12:** Business Logic Vulnerabilities - *Completed (see `blv/` folder)*
-- [x] **Stage 13:** Path Traversal - *Completed (see `dt/` folder)*
-- [x] **Stage 14:** File Inclusion (LFI) - *Completed (see `lfi/` folder)*
-- [x] **Stage 15:** Clickjacking (UI Redressing) - *Completed (see `clickjacking/` folder)*
-- [x] **Stage 16:** XML External Entity (XXE) - *Completed (see `xxe/` folder)*
-- [x] **Stage 17:** Race Condition - *Completed (see `rc/` folder)*
-- [x] **Stage 18:** Insecure Direct Object Reference (IDOR) - *Completed (see `idor/` folder)*
-- [ ] **Stage 19+:** File Upload, etc. - *In progress*
+- [x] **Stage 1 & 2 (Lessons 1-4):** Python Basics & Web App Foundations - *Completed (see local Flask app)*
+- [x] **Stage 3 (Lesson 3):** Client-side part (HTML + CSS + JS) - *Completed in `appsec-messenger` repo*
+- [x] **Stage 4 (Lesson 4):** Flask Backend & Auth - *Completed in `appsec-messenger-flask` repo*
+- [x] **Stage 5 (Lesson 5):** SQLite Database & CRUD - *Completed*
+- [x] **Stage 6 (Lesson 6):** SQL Injection (In-band / UNION) - *Completed (see `sql-injection/` folder)*
+- [x] **Stage 7 (Lesson 7):** Blind SQL Injection (Time, Boolean, Error) - *Completed (see `blind-sql-injection/` folder)*
+- [x] **Stage 8 (Lesson 8):** Cross-Site Scripting (XSS) - Reflected & Stored - *Completed (see `xss/` folder)*
+- [x] **Stage 9 (Lesson 9):** DOM-based XSS - *Completed (see `dom-xss/` folder)*
+- [x] **Stage 10 (Lesson 10):** Cross-Site Request Forgery (CSRF) - *Completed (see `csrf/` folder)*
+- [x] **Stage 11 (Lesson 11):** Server-Side Request Forgery (SSRF) - *Completed (see `ssrf/` folder)*
+- [x] **Stage 12 (Lesson 12):** Business Logic Vulnerabilities - *Completed (see `blv/` folder)*
+- [x] **Stage 13 (Lesson 13):** Path Traversal - *Completed (see `dt/` folder)*
+- [x] **Stage 14 (Lesson 14):** File Inclusion (LFI) - *Completed (see `lfi/` folder)*
+- [x] **Stage 15 (Lesson 15):** Clickjacking (UI Redressing) - *Completed (see `clickjacking/` folder)*
+- [x] **Stage 16 (Lesson 16):** XML External Entity (XXE) - *Completed (see `xxe/` folder)*
+- [x] **Stage 17 (Lesson 17):** Race Condition - *Completed (see `rc/` folder)*
+- [x] **Stage 18 (Lesson 18):** Insecure Direct Object Reference (IDOR) - *Completed (see `idor/` folder)*
+- [x] **Stage 19 (Lesson 45/20):** Authentication & API Security (2FA Bypass) - *Completed (see `api-sec-auth/` folder)*
+- [ ] **Stage 20 (Lessons 19, 21-25):** Path Traversal variants, SQLmap, XSStrike, Git, Docker - *In progress*
 
 ## 🛠 Skills Demonstrated
 
@@ -40,7 +42,8 @@ It is part of my self-paced AppSec learning roadmap. The goal of this repository
 - **Clickjacking (UI Redressing):** Bypassing CSRF tokens via iframe overlays, pre-filled form manipulation, frame-buster script bypasses (`sandbox`), chaining clickjacking with DOM-based XSS, and multistep clickjacking attacks.
 - **Race Condition:** Exploiting TOCTOU flaws in coupon applications, login rate limits, single-endpoint overwrites, and multi-endpoint workflows.
 - **Insecure Direct Object Reference (IDOR):** Horizontal and vertical privilege escalation via client-controlled IDs, role cookies, redirect data leakage, password disclosure, and method-based access control bypasses.
-- *More to come: File Upload, etc.*
+- **Authentication Bypass:** Brute-forcing 2FA codes by circumventing session reset mechanisms using custom Python scripts and parallel execution.
+- *More to come: File Upload, Secrets Management, CORS, JWT, SAST/DAST.*
 
 ## 📂 Repository Structure
 
@@ -142,6 +145,13 @@ appsec-writeups/
 │   ├── 05-user-id-password-disclosure.ru.md
 │   ├── 06-method-based-access-control.md
 │   └── 06-method-based-access-control.ru.md
+├── api-sec-auth/             # Authentication Vulnerabilities (PortSwigger)
+│   ├── screenshots/
+│   ├── 01-username-enumeration.md
+│   ├── 02-2fa-simple-bypass.md
+│   ├── 03-bruteforce-ip-block.md
+│   └── 04-2fa-bruteforce.md
+│   └── 04-2fa-bruteforce.ru.md
 └── README.md
 ```
 
@@ -268,6 +278,14 @@ For each lab, the writeup follows a standard structure:
 | 04 | User ID controlled by request parameter with data leakage in redirect | Apprentice | [View Writeup](idor/04-user-id-redirect-leak.md) |
 | 05 | User ID controlled by request parameter with password disclosure | Apprentice | [View Writeup](idor/05-user-id-password-disclosure.md) |
 | 06 | Method-based access control can be circumvented | Practitioner | [View Writeup](idor/06-method-based-access-control.md) |
+
+### Authentication — PortSwigger
+| # | Lab Name | Difficulty | Link |
+|---|---|---|---|
+| 01 | Username enumeration via different responses | Apprentice | [View Writeup](api-sec-auth/01-username-enumeration.md) |
+| 02 | 2FA simple bypass | Apprentice | [View Writeup](api-sec-auth/02-2fa-simple-bypass.md) |
+| 03 | Brute-forcing a stay-logged-in cookie | Practitioner | [View Writeup](api-sec-auth/03-bruteforce-ip-block.md) |
+| 04 | 2FA bypass using a brute-force attack | Expert | [View Writeup](api-sec-auth/04-2fa-bruteforce.md) |
 
 ---
 
